@@ -27,7 +27,6 @@ enum DeliveryMethod {
 
 enum PaymentMethod {
   TRANSFER
-  QRIS
   COD
 }
 
@@ -185,8 +184,6 @@ model StoreSetting {
   bankName           String
   bankAccountNumber  String
   bankAccountHolder  String
-  qrisImageUrl       String?
-  qrisMerchantName   String   @default("")
   pickupAddress      String   @db.Text
   pickupInstructions String   @db.Text
   localShippingFee   Int      @default(0)

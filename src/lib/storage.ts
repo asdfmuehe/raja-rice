@@ -14,7 +14,7 @@ const MAX_FILE_SIZE_BYTES = 5 * 1024 * 1024; // 5MB
 
 export async function uploadImageFile(
   file: File,
-  folder: "products" | "proofs" | "settings"
+  folder: "products" | "proofs"
 ): Promise<{ url: string }> {
   if (!file || file.size === 0) {
     throw new Error("File gambar wajib dipilih.");

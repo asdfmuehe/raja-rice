@@ -42,8 +42,6 @@ export default async function CheckoutPage() {
           bankName: settings.bankName,
           bankAccountNumber: settings.bankAccountNumber,
           bankAccountHolder: settings.bankAccountHolder,
-          qrisImageUrl: settings.qrisImageUrl,
-          qrisMerchantName: settings.qrisMerchantName,
         }}
         freshProducts={freshProducts}
       />

@@ -10,7 +10,6 @@ import {
   CheckCircle2,
   Loader2,
   MapPin,
-  QrCode,
   Store,
   Tag,
   Truck,
@@ -35,8 +34,6 @@ interface CheckoutClientProps {
     bankName: string;
     bankAccountNumber: string;
     bankAccountHolder: string;
-    qrisImageUrl: string | null;
-    qrisMerchantName: string;
   };
   freshProducts: Array<PublicProductCardData & { isActive: boolean }>;
 }
@@ -55,9 +52,7 @@ export function CheckoutClient({
   const [shippingAddress, setShippingAddress] = useState(
     user.address.startsWith("[") ? "" : user.address
   );
-  const [paymentMethod, setPaymentMethod] = useState<"TRANSFER" | "QRIS" | "COD">(
-    "TRANSFER"
-  );
+  const [paymentMethod, setPaymentMethod] = useState<"TRANSFER" | "COD">("TRANSFER");
   const [customerNote, setCustomerNote] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -273,7 +268,7 @@ export function CheckoutClient({
           <h2 className="font-serif text-xl font-bold text-forest-800">
             3. Pilihan Pembayaran
           </h2>
-          <div className="mt-4 grid gap-3 sm:grid-cols-3">
+          <div className="mt-4 grid gap-3 sm:grid-cols-2">
             <button
               type="button"
               onClick={() => setPaymentMethod("TRANSFER")}
@@ -289,24 +284,6 @@ export function CheckoutClient({
               </p>
               <p className="mt-0.5 text-xs text-stone-500">
                 Unggah bukti transfer setelah pesanan dibuat.
-              </p>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setPaymentMethod("QRIS")}
-              className={`rounded-xl border p-4 text-left transition-all ${
-                paymentMethod === "QRIS"
-                  ? "border-forest-600 bg-forest-50 ring-2 ring-forest-600/15"
-                  : "border-stone-200 bg-white hover:border-stone-300"
-              }`}
-            >
-              <QrCode className="h-5 w-5 text-forest-700" />
-              <p className="mt-2 text-sm font-semibold text-forest-800">
-                QRIS
-              </p>
-              <p className="mt-0.5 text-xs text-stone-500">
-                DANA, GoPay, OVO, ShopeePay, SeaBank &amp; m-banking.
               </p>
             </button>
 
@@ -349,31 +326,6 @@ export function CheckoutClient({
               <p className="mt-2.5 text-xs text-stone-600">
                 Setelah menekan tombol konfirmasi, Anda dapat langsung mengunggah
                 foto bukti transfer pada halaman detail pesanan.
-              </p>
-            </div>
-          ) : paymentMethod === "QRIS" ? (
-            <div className="mt-4 rounded-xl border border-gold-200 bg-gold-50/70 p-4 text-sm text-forest-900">
-              <p className="font-semibold">Pembayaran QRIS (Universal)</p>
-              {settings.qrisMerchantName && (
-                <p className="mt-0.5 text-xs text-stone-600">
-                  Merchant: <strong>{settings.qrisMerchantName}</strong>
-                </p>
-              )}
-              {settings.qrisImageUrl ? (
-                <div className="mt-3 flex flex-col items-center rounded-lg border border-stone-200 bg-white p-3">
-                  <img
-                    src={settings.qrisImageUrl}
-                    alt="Kode QRIS toko"
-                    className="max-h-60 w-auto rounded object-contain"
-                  />
-                </div>
-              ) : (
-                <p className="mt-2 text-xs text-amber-800">
-                  Kode QRIS belum diunggah oleh admin. Anda dapat memilih Transfer Bank/COD atau mengunggah kode QRIS di Dashboard Admin &gt; Pengaturan Toko.
-                </p>
-              )}
-              <p className="mt-2.5 text-xs text-stone-600">
-                Bisa di-scan dari DANA, GoPay, OVO, ShopeePay, SeaBank, BCA, BRI, Mandiri, dan aplikasi lain yang mendukung QRIS. Setelah membuat pesanan, unggah tangkapan layar bukti bayar di halaman detail pesanan.
               </p>
             </div>
           ) : (

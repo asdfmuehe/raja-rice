@@ -190,14 +190,12 @@ export default async function AdminOrderDetailPage({
             </dl>
           </div>
 
-          {/* Bukti Pembayaran (Transfer / QRIS) */}
-          {(order.paymentMethod === "TRANSFER" || order.paymentMethod === "QRIS") && (
+          {/* Bukti Transfer */}
+          {order.paymentMethod === "TRANSFER" && (
             <div className="card p-6">
               <div className="flex items-center justify-between">
                 <h2 className="font-serif text-lg font-bold text-forest-800">
-                  {order.paymentMethod === "QRIS"
-                    ? "Bukti Pembayaran QRIS Pelanggan"
-                    : "Bukti Transfer Pelanggan"}
+                  Bukti Transfer Pelanggan
                 </h2>
                 {order.paymentProofUrl && (
                   <a

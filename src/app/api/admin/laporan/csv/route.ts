@@ -75,11 +75,7 @@ export async function GET(req: NextRequest) {
           completedDate,
           order.recipientName,
           order.deliveryMethod === "PICKUP" ? "Ambil Sendiri" : "Diantar",
-          order.paymentMethod === "TRANSFER"
-            ? "Transfer Bank"
-            : order.paymentMethod === "QRIS"
-              ? "QRIS"
-              : "COD",
+          order.paymentMethod === "TRANSFER" ? "Transfer Bank" : "COD",
           item.productName,
           item.packageLabel,
           item.priceType === "WHOLESALE" ? "Grosir" : "Eceran",

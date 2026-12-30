@@ -22,7 +22,7 @@ export async function createOrderAction(payload: {
   recipientPhone: string;
   deliveryMethod: "DELIVERY" | "PICKUP";
   shippingAddress: string;
-  paymentMethod: "TRANSFER" | "QRIS" | "COD";
+  paymentMethod: "TRANSFER" | "COD";
   customerNote: string;
   items: Array<{ productId: string; quantity: number }>;
 }): Promise<OrderActionResult<{ orderId: string; invoiceNumber: string }>> {
@@ -142,7 +142,7 @@ export async function createOrderAction(payload: {
       }
 
       const initialStatus: OrderStatus =
-        paymentMethod === "TRANSFER" || paymentMethod === "QRIS"
+        paymentMethod === "TRANSFER"
           ? OrderStatus.MENUNGGU_PEMBAYARAN
           : OrderStatus.MENUNGGU_KONFIRMASI;
 
@@ -234,11 +234,8 @@ export async function uploadPaymentProofAction(
     return { success: false, error: "Anda tidak memiliki izin untuk pesanan ini." };
   }
 
-  if (order.paymentMethod !== "TRANSFER" && order.paymentMethod !== "QRIS") {
-    return {
-      success: false,
-      error: "Pesanan ini tidak menggunakan metode transfer bank atau QRIS.",
-    };
+  if (order.paymentMethod !== "TRANSFER") {
+    return { success: false, error: "Pesanan ini tidak menggunakan metode transfer bank." };
   }
 
   if (order.status === "DIBATALKAN" || order.status === "SELESAI") {

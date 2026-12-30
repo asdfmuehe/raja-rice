@@ -143,7 +143,6 @@ export const PAYMENT_STATUS_META: Record<
 
 export const PAYMENT_METHOD_LABEL: Record<PaymentMethod, string> = {
   TRANSFER: "Transfer Bank",
-  QRIS: "QRIS",
   COD: "Bayar di Tempat (COD)",
 };
 
