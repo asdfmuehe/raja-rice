@@ -18,6 +18,8 @@ export const DEFAULT_STORE_SETTING: StoreSetting = {
   bankName: "[Belum diatur oleh Admin]",
   bankAccountNumber: "[Belum diatur oleh Admin]",
   bankAccountHolder: "[Belum diatur oleh Admin]",
+  qrisImageUrl: null,
+  qrisMerchantName: "",
   pickupAddress: "[Belum diatur oleh Admin]",
   pickupInstructions: "[Belum diatur oleh Admin]",
   localShippingFee: 0,

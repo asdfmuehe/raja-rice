@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { AlertCircle, CheckCircle2, Loader2, Save } from "lucide-react";
+import { AlertCircle, CheckCircle2, Loader2, Save, Upload } from "lucide-react";
 import type { StoreSetting } from "@prisma/client";
 import { updateStoreSettingsAction } from "@/actions/admin";
 
@@ -11,6 +11,9 @@ export function StoreSettingsForm({ settings }: { settings: StoreSetting }) {
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState(false);
+  const [qrisPreview, setQrisPreview] = useState<string | null>(
+    settings.qrisImageUrl ?? null
+  );
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -168,7 +171,7 @@ export function StoreSettingsForm({ settings }: { settings: StoreSetting }) {
         </div>
       </section>
 
-      {/* Rekening Bank */}
+      {/* Rekening Bank & QRIS */}
       <section className="card p-6 space-y-4">
         <h2 className="font-serif text-xl font-bold text-forest-800">
           3. Informasi Rekening Transfer Bank
@@ -201,6 +204,66 @@ export function StoreSettingsForm({ settings }: { settings: StoreSetting }) {
               defaultValue={settings.bankAccountHolder}
               className="input-field"
             />
+          </div>
+        </div>
+
+        <div className="border-t border-stone-200 pt-5 space-y-3">
+          <div>
+            <h3 className="text-base font-bold text-forest-800">
+              QRIS Statis (Opsional — Universal Semua E-Wallet &amp; Bank)
+            </h3>
+            <p className="text-xs text-stone-500">
+              Unggah foto kode QRIS toko Anda agar pelanggan dapat membayar menggunakan DANA, GoPay, OVO, ShopeePay, SeaBank, atau mobile banking lainnya.
+            </p>
+          </div>
+          <div className="grid gap-4 sm:grid-cols-2 items-start">
+            <div className="space-y-3">
+              <div>
+                <label className="label-field">Nama Merchant QRIS</label>
+                <input
+                  name="qrisMerchantName"
+                  defaultValue={settings.qrisMerchantName ?? ""}
+                  placeholder="Contoh: C4 RAJA DELANGGU"
+                  className="input-field"
+                />
+              </div>
+              <div className="space-y-2">
+                <label className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-forest-300 bg-white px-3.5 py-2 text-xs font-semibold text-forest-700 hover:bg-forest-50">
+                  <Upload className="h-3.5 w-3.5" />
+                  Unggah Gambar QRIS (JPG/PNG/WEBP, maks 5MB)
+                  <input
+                    name="qrisImageFile"
+                    type="file"
+                    accept="image/jpeg,image/png,image/webp"
+                    className="hidden"
+                    onChange={(e) => {
+                      const f = e.target.files?.[0];
+                      if (f) setQrisPreview(URL.createObjectURL(f));
+                    }}
+                  />
+                </label>
+                <input
+                  name="qrisImageUrl"
+                  type="text"
+                  defaultValue={settings.qrisImageUrl ?? ""}
+                  placeholder="Atau tempel URL gambar QRIS"
+                  className="input-field text-xs py-2"
+                />
+              </div>
+            </div>
+            <div className="flex flex-col items-center justify-center rounded-xl border border-stone-200 bg-ivory p-4">
+              {qrisPreview ? (
+                <img
+                  src={qrisPreview}
+                  alt="Pratinjau QRIS toko"
+                  className="max-h-56 w-auto rounded-lg border border-stone-200 bg-white object-contain p-1"
+                />
+              ) : (
+                <p className="py-10 text-center text-xs text-stone-500">
+                  Belum ada gambar QRIS yang diunggah.
+                </p>
+              )}
+            </div>
           </div>
         </div>
       </section>

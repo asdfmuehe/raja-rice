@@ -87,7 +87,7 @@ export const checkoutSchema = z
     recipientPhone: z.string().trim().min(8, "Nomor HP / WhatsApp wajib diisi.").max(20),
     deliveryMethod: z.enum(["DELIVERY", "PICKUP"]),
     shippingAddress: z.string().trim().max(500).optional().default(""),
-    paymentMethod: z.enum(["TRANSFER", "COD"]),
+    paymentMethod: z.enum(["TRANSFER", "QRIS", "COD"]),
     customerNote: z.string().trim().max(500).optional().default(""),
     items: z
       .array(
@@ -123,6 +123,8 @@ export const storeSettingSchema = z.object({
   bankName: z.string().trim().min(1, "Nama bank wajib diisi.").max(80),
   bankAccountNumber: z.string().trim().min(1, "Nomor rekening wajib diisi.").max(80),
   bankAccountHolder: z.string().trim().min(1, "Nama pemilik rekening wajib diisi.").max(120),
+  qrisImageUrl: z.string().trim().max(500).optional().default(""),
+  qrisMerchantName: z.string().trim().max(120).optional().default(""),
   pickupAddress: z.string().trim().min(1, "Alamat pengambilan wajib diisi.").max(500),
   pickupInstructions: z.string().trim().min(1, "Instruksi pengambilan wajib diisi.").max(1000),
   localShippingFee: z.coerce.number().int().min(0, "Ongkos kirim tidak boleh negatif."),

@@ -98,10 +98,17 @@ export function OrderAdminActions({
       {/* Aksi Pembayaran */}
       <div className="space-y-2.5">
         <p className="text-xs font-semibold uppercase tracking-wide text-stone-500">
-          Tindakan Pembayaran ({paymentMethod === "TRANSFER" ? "Transfer Bank" : "COD"})
+          Tindakan Pembayaran (
+          {paymentMethod === "TRANSFER"
+            ? "Transfer Bank"
+            : paymentMethod === "QRIS"
+              ? "QRIS"
+              : "COD"}
+          )
         </p>
 
-        {paymentMethod === "TRANSFER" && paymentStatus !== "PAID" && (
+        {(paymentMethod === "TRANSFER" || paymentMethod === "QRIS") &&
+          paymentStatus !== "PAID" && (
           <div className="flex flex-wrap gap-2">
             <button
               type="button"

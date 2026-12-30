@@ -6,6 +6,7 @@ import {
   Building2,
   CheckCircle2,
   MapPin,
+  QrCode,
   Tag,
 } from "lucide-react";
 import { prisma } from "@/lib/prisma";
@@ -53,7 +54,7 @@ export default async function CustomerOrderDetailPage({
   const statusMeta = ORDER_STATUS_META[order.status];
   const paymentMeta = PAYMENT_STATUS_META[order.paymentStatus];
   const canUploadProof =
-    order.paymentMethod === "TRANSFER" &&
+    (order.paymentMethod === "TRANSFER" || order.paymentMethod === "QRIS") &&
     order.paymentStatus !== "PAID" &&
     order.status !== "DIBATALKAN" &&
     order.status !== "SELESAI";
@@ -77,7 +78,9 @@ export default async function CustomerOrderDetailPage({
               Nomor invoice Anda adalah <strong>{order.invoiceNumber}</strong>.
               {order.paymentMethod === "TRANSFER"
                 ? " Silakan lakukan transfer sesuai nominal dan unggah bukti pembayaran di bawah ini."
-                : " Pesanan COD Anda sedang menunggu konfirmasi dari pengelola toko."}
+                : order.paymentMethod === "QRIS"
+                  ? " Silakan scan kode QRIS, masukkan nominal sesuai tagihan, lalu unggah bukti pembayaran di bawah ini."
+                  : " Pesanan COD Anda sedang menunggu konfirmasi dari pengelola toko."}
             </p>
           </div>
         </div>
@@ -192,6 +195,40 @@ export default async function CustomerOrderDetailPage({
               </div>
             )}
 
+            {order.paymentMethod === "QRIS" && (
+              <div className="mt-3 rounded-lg border border-gold-200 bg-gold-50/70 p-3 text-xs text-forest-900">
+                <div className="flex items-center gap-1.5 font-semibold">
+                  <QrCode className="h-3.5 w-3.5 text-gold-600" />
+                  Scan QRIS untuk Membayar
+                </div>
+                {settings.qrisMerchantName && (
+                  <p className="mt-1 font-semibold">{settings.qrisMerchantName}</p>
+                )}
+                {settings.qrisImageUrl ? (
+                  <a
+                    href={settings.qrisImageUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="mt-2 flex justify-center rounded-lg border border-stone-200 bg-white p-2"
+                  >
+                    <img
+                      src={settings.qrisImageUrl}
+                      alt="Kode QRIS toko"
+                      className="max-h-56 w-auto rounded object-contain"
+                    />
+                  </a>
+                ) : (
+                  <p className="mt-1.5 text-amber-800">
+                    Gambar QRIS belum diunggah oleh admin toko.
+                  </p>
+                )}
+                <p className="mt-1.5 text-stone-600">
+                  Masukkan nominal tepat sebesar{" "}
+                  <strong>{formatRupiah(order.totalAmount)}</strong>.
+                </p>
+              </div>
+            )}
+
             <dl className="mt-4 space-y-1.5 border-t border-stone-200 pt-3">
               <div className="flex justify-between text-stone-600">
                 <dt>Subtotal Produk</dt>
@@ -264,11 +301,13 @@ export default async function CustomerOrderDetailPage({
           </div>
         </div>
 
-        {/* Upload Bukti Transfer */}
-        {order.paymentMethod === "TRANSFER" && (
+        {/* Upload Bukti Pembayaran (Transfer / QRIS) */}
+        {(order.paymentMethod === "TRANSFER" || order.paymentMethod === "QRIS") && (
           <div className="mt-8 border-t border-stone-200 pt-6">
             <h2 className="font-serif text-lg font-bold text-forest-800">
-              Bukti Transfer Pembayaran
+              {order.paymentMethod === "QRIS"
+                ? "Bukti Pembayaran QRIS"
+                : "Bukti Transfer Pembayaran"}
             </h2>
             <div className="mt-4 grid gap-6 md:grid-cols-2">
               <div>

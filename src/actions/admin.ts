@@ -312,6 +312,21 @@ export async function updateStoreSettingsAction(
     return { success: false, error: err instanceof Error ? err.message : "Akses ditolak." };
   }
 
+  let qrisImageUrl = String(formData.get("qrisImageUrl") ?? "").trim();
+  const qrisImageFile = formData.get("qrisImageFile") as File | null;
+
+  if (qrisImageFile && qrisImageFile.size > 0) {
+    try {
+      const uploaded = await uploadImageFile(qrisImageFile, "settings");
+      qrisImageUrl = uploaded.url;
+    } catch (err) {
+      return {
+        success: false,
+        error: err instanceof Error ? err.message : "Gagal mengunggah gambar QRIS.",
+      };
+    }
+  }
+
   const raw = {
     storeName: String(formData.get("storeName") ?? ""),
     businessName: String(formData.get("businessName") ?? ""),
@@ -327,6 +342,8 @@ export async function updateStoreSettingsAction(
     bankName: String(formData.get("bankName") ?? ""),
     bankAccountNumber: String(formData.get("bankAccountNumber") ?? ""),
     bankAccountHolder: String(formData.get("bankAccountHolder") ?? ""),
+    qrisImageUrl,
+    qrisMerchantName: String(formData.get("qrisMerchantName") ?? ""),
     pickupAddress: String(formData.get("pickupAddress") ?? ""),
     pickupInstructions: String(formData.get("pickupInstructions") ?? ""),
     localShippingFee: formData.get("localShippingFee") ?? 0,
@@ -343,10 +360,14 @@ export async function updateStoreSettingsAction(
   }
 
   try {
+    const dbData = {
+      ...parsed.data,
+      qrisImageUrl: parsed.data.qrisImageUrl || null,
+    };
     await prisma.storeSetting.upsert({
       where: { id: "default" },
-      update: parsed.data,
-      create: { id: "default", ...parsed.data },
+      update: dbData,
+      create: { id: "default", ...dbData },
     });
 
     revalidatePath("/");

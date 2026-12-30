@@ -51,7 +51,7 @@ export default async function AdminOrdersPage({
     where.status = statusFilter as OrderStatus;
   }
 
-  if (paymentFilter && ["TRANSFER", "COD"].includes(paymentFilter)) {
+  if (paymentFilter && ["TRANSFER", "QRIS", "COD"].includes(paymentFilter)) {
     where.paymentMethod = paymentFilter as PaymentMethod;
   }
 
@@ -103,6 +103,7 @@ export default async function AdminOrdersPage({
           <select name="payment" defaultValue={paymentFilter} className="input-field">
             <option value="">Semua Metode</option>
             <option value="TRANSFER">Transfer Bank</option>
+            <option value="QRIS">QRIS</option>
             <option value="COD">COD</option>
           </select>
         </div>
